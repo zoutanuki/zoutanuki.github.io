@@ -9,7 +9,8 @@ export type Work = {
   /** ページ内アンカー名。英小文字とハイフンで書く */
   id: string;
   kind: WorkKind;
-  title: string;
+  /** 言語で変わらない名前は文字列で、訳すときは Text で書く */
+  title: string | Text;
   subtitle: Text;
   description: Text;
   /** assets/ からのパス */
@@ -35,7 +36,7 @@ export type Site = {
   tagline: Text;
   avatar: { src: string; alt: string };
   about: Text[];
-  aboutNote: string;
+  aboutNote: Text;
   works: Work[];
   socials: Social[];
   since: number;

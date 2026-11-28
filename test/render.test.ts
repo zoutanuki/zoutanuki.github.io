@@ -38,6 +38,14 @@ describe("renderPage", () => {
     expect(html).not.toContain('href="#music"');
   });
 
+  it("文言が日本語と英語の両方で出力され、既定の表示言語が日本語になる", () => {
+    const html = renderPage(site);
+    expect(html).toContain('<html lang="ja" data-lang="ja">');
+    expect(html).toContain(`<span data-l="ja">${esc(site.tagline.ja)}</span>`);
+    expect(html).toContain(`<span data-l="en" lang="en">${esc(site.tagline.en)}</span>`);
+    expect(html).toContain('data-set-lang="en"');
+  });
+
   it("OGP と Twitter カードの画像が絶対 URL になる", () => {
     const html = renderPage(site);
     expect(html).toContain(`property="og:image" content="${site.baseUrl}assets/og-image.jpg"`);

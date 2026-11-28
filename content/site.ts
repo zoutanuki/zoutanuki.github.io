@@ -20,7 +20,10 @@ export const site: Site = {
       en: "After work, I make games and music.",
     },
   ],
-  aboutNote: "制作の過程では、ツールのひとつとして AI を使うこともあります。",
+  aboutNote: {
+    ja: "制作の過程では、ツールのひとつとして AI を使うこともあります。",
+    en: "I sometimes use AI as one of my tools while making things.",
+  },
   works: [
     {
       id: "orbit-salvage",
@@ -84,7 +87,7 @@ export const site: Site = {
     {
       id: "elephant-pet",
       kind: "item",
-      title: "ゆるふわ子象の肩乗りペット",
+      title: { ja: "ゆるふわ子象の肩乗りペット", en: "Fluffy Baby Elephant Shoulder Pet" },
       subtitle: { ja: "アバターアイテム「elephant」", en: "A fluffy baby elephant shoulder pet." },
       description: {
         ja: "アバターの右肩にちょこんと座る、パステルカラーの子ぞうアクセサリーです。",
@@ -126,7 +129,7 @@ export const site: Site = {
     { service: "instagram", handle: "@zoutanuki_jp", url: "https://www.instagram.com/zoutanuki_jp/" },
     { service: "tiktok", handle: "@shihandai_ed", url: "https://www.tiktok.com/@shihandai_ed" },
     { service: "note", handle: "zoutanuki", url: "https://note.com/zoutanuki" },
-    { service: "roblox", handle: "zoutanuki (@EdenShihandai)", url: robloxProfile },
+    { service: "roblox", handle: "@zoutanuki", url: robloxProfile },
   ],
   since: 2026,
 };

@@ -14,17 +14,26 @@ export const sections: SectionDef[] = [
   { kind: "music", id: "music", heading: { ja: "音楽", en: "Music" }, lead: { ja: "つくった曲です。", en: "Songs I made." } },
 ];
 
-const followSection = { id: "follow", heading: { ja: "発信", en: "Follow" } };
+const about = { id: "about", heading: { ja: "プロフィール", en: "About" } };
+const follow = {
+  id: "follow",
+  heading: { ja: "発信", en: "Follow" },
+  lead: { ja: "作ったものや制作の過程を発信しています。", en: "I share what I make, and how I make it." },
+};
 
 export const esc = (s: string): string =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
 
 export const absUrl = (site: Site, path: string): string => new URL(path, site.baseUrl).href;
 
+const titleText = (w: Work): Text => (typeof w.title === "string" ? { ja: w.title, en: w.title } : w.title);
+
 export const visibleWorks = (site: Site): Work[] => site.works.filter((w) => !w.hidden);
 
-const bi = (t: Text, cls = ""): string =>
-  `<p class="${cls}">${esc(t.ja)}</p><p class="${cls} en" lang="en">${esc(t.en)}</p>`;
+/** 両言語を出しておき、表示する方を html[data-lang] と CSS で選ぶ */
+export const tr = (t: Text): string => `<span data-l="ja">${esc(t.ja)}</span><span data-l="en" lang="en">${esc(t.en)}</span>`;
+
+const para = (t: Text, cls = ""): string => `<p class="${cls}">${tr(t)}</p>`;
 
 const extLink = (url: string, cls: string, inner: string): string =>
   `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`;
@@ -35,7 +44,7 @@ function renderShareMeta(site: Site): string {
   return `<meta property="og:type" content="website"><meta property="og:url" content="${esc(site.baseUrl)}">
 <meta property="og:title" content="${esc(site.title)}"><meta property="og:description" content="${esc(site.description)}">
 <meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:locale" content="ja_JP">
+<meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${og}">`;
 }
 
@@ -53,56 +62,62 @@ ${renderShareMeta(site)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script src="lang.js"></script>
 </head>`;
 }
 
+const renderLangSwitch = (): string =>
+  `<div class="lang" role="group" aria-label="Language">
+<button type="button" data-set-lang="ja" aria-pressed="true">日本語</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+</div>`;
+
 function renderBar(site: Site, kinds: WorkKind[]): string {
-  const navItems = [...sections.filter((s) => kinds.includes(s.kind)), followSection]
-    .map((s) => `<a href="#${s.id}">${esc(s.heading.ja)}</a>`)
+  const navItems = [...sections.filter((s) => kinds.includes(s.kind)), follow]
+    .map((s) => `<a href="#${s.id}">${tr(s.heading)}</a>`)
     .join("");
   return `<header class="bar"><div class="wrap bar-in">
 <a class="logo" href="#top"><img src="${esc(site.avatar.src)}" width="36" height="36" alt=""><span>${esc(site.name)}</span></a>
-<nav class="nav" aria-label="ページ内">${navItems}</nav>
+<nav class="nav" aria-label="Menu">${navItems}</nav>
+${renderLangSwitch()}
 </div></header>`;
 }
 
 function renderHero(site: Site, works: Work[]): string {
   const icons = works
-    .map((w) => `<li><a class="hero-icon block-${w.kind}" href="#${esc(w.id)}" title="${esc(w.title)}"><img src="${esc(w.icon)}" width="72" height="72" alt="${esc(w.title)}"></a></li>`)
+    .map((w) => `<li><a class="hero-icon block-${w.kind}" href="#${esc(w.id)}" title="${esc(titleText(w).ja)}"><img src="${esc(w.icon)}" width="72" height="72" alt="${esc(titleText(w).ja)}"></a></li>`)
     .join("");
   return `<section class="hero" aria-label="${esc(site.name)}">
 <div class="wrap hero-in">
 <img class="avatar" src="${esc(site.avatar.src)}" width="148" height="148" alt="${esc(site.avatar.alt)}">
 <h1>${esc(site.name)}</h1>
-${bi(site.tagline, "tagline")}
-<ul class="hero-icons" aria-label="作品">${icons}</ul>
+${para(site.tagline, "tagline")}
+<ul class="hero-icons">${icons}</ul>
 </div>
 </section>`;
 }
 
+const heading = (t: Text): string => `<h2>${tr(t)}</h2>`;
+
 function renderAbout(site: Site): string {
-  const body = site.about.map((t) => bi(t)).join("");
-  return `<section class="sec wrap" id="about">
-${heading({ ja: "プロフィール", en: "About" })}
-<div class="block block-about">${body}<p class="small">${esc(site.aboutNote)}</p></div>
+  return `<section class="sec wrap" id="${about.id}">
+${heading(about.heading)}
+<div class="block block-about">${site.about.map((t) => para(t)).join("")}${para(site.aboutNote, "small")}</div>
 </section>`;
 }
 
-const heading = (t: Text): string => `<h2><span>${esc(t.ja)}</span><small lang="en">${esc(t.en)}</small></h2>`;
-
 const renderLink = (l: Link, primary: boolean): string =>
-  extLink(l.url, primary ? "btn" : "btn ghost", `${linkIcons[l.kind]}<span>${esc(l.label.ja)}</span>`);
+  extLink(l.url, primary ? "btn" : "btn ghost", `${linkIcons[l.kind]}<span>${tr(l.label)}</span>`);
 
 const renderLinks = (links: Link[]): string =>
   links.length ? `<div class="actions">${links.map((l, i) => renderLink(l, i === 0)).join("")}</div>` : "";
 
 const renderBadges = (badges: Text[] = []): string =>
-  badges.length ? `<ul class="badges">${badges.map((b) => `<li>${esc(b.ja)}</li>`).join("")}</ul>` : "";
+  badges.length ? `<ul class="badges">${badges.map((b) => `<li>${tr(b)}</li>`).join("")}</ul>` : "";
 
 function renderMedia(w: Work): string {
   if (w.youtubeId) {
     const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(w.youtubeId)}`;
-    return `<div class="media embed"><iframe src="${src}" title="${esc(w.title)}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+    return `<div class="media embed"><iframe src="${src}" title="${esc(titleText(w).en)}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
   }
   if (!w.cover) return "";
   const img = `<img src="${esc(w.cover.src)}" loading="lazy" alt="${esc(w.cover.alt)}">`;
@@ -115,9 +130,9 @@ function renderWork(w: Work): string {
 ${renderMedia(w)}
 <div class="card-body">
 <div class="card-head"><img class="icon" src="${esc(w.icon)}" width="56" height="56" alt="">
-<div><h3>${esc(w.title)}</h3>${bi(w.subtitle, "sub")}</div></div>
+<div><h3>${tr(titleText(w))}</h3>${para(w.subtitle, "sub")}</div></div>
 ${renderBadges(w.badges)}
-${bi(w.description, "desc")}
+${para(w.description, "desc")}
 ${renderLinks(w.links)}
 </div>
 </article>`;
@@ -128,7 +143,7 @@ function renderSection(def: SectionDef, works: Work[]): string {
   if (!items.length) return "";
   return `<section class="sec wrap" id="${def.id}">
 ${heading(def.heading)}
-${bi(def.lead, "lead")}
+${para(def.lead, "lead")}
 <div class="grid${items.length === 1 ? " single" : ""}">${items.map(renderWork).join("")}</div>
 </section>`;
 }
@@ -139,9 +154,9 @@ function renderFollow(site: Site): string {
       extLink(s.url, `follow-card sns-${s.service}`, `<span class="ic">${socialIcons[s.service]}</span><span><b>${socialNames[s.service]}</b><span class="handle">${esc(s.handle)}</span></span>`),
     )
     .join("");
-  return `<section class="sec wrap" id="${followSection.id}">
-${heading(followSection.heading)}
-${bi({ ja: "作ったものや制作の過程を発信しています。", en: "I share what I make, and how I make it." }, "lead")}
+  return `<section class="sec wrap" id="${follow.id}">
+${heading(follow.heading)}
+${para(follow.lead, "lead")}
 <div class="follow">${cards}</div>
 </section>`;
 }
@@ -150,10 +165,10 @@ export function renderPage(site: Site): string {
   const works = visibleWorks(site);
   const kinds = [...new Set(works.map((w) => w.kind))];
   return `<!doctype html>
-<html lang="ja">
+<html lang="ja" data-lang="ja">
 ${renderHead(site)}
 <body id="top">
-<a class="skip" href="#main">本文へスキップ</a>
+<a class="skip" href="#main">${tr({ ja: "本文へスキップ", en: "Skip to content" })}</a>
 ${renderBar(site, kinds)}
 ${renderHero(site, works)}
 <main id="main">

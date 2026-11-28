@@ -36,7 +36,7 @@ zoutanuki のポートフォリオ。https://zoutanuki.github.io/
 
 ## SNS を変える
 
-`content/site.ts` の `socials` を書き換える。TikTok と Roblox のユーザー名を zoutanuki に変えたら、`handle` と `url` を直す。Roblox の URL はユーザー ID で指定しているので、ユーザー名を変えてもリンクは切れない。
+`content/site.ts` の `socials` を書き換える。TikTok のユーザー名を zoutanuki に変えたら、`handle` と `url` を直す。Roblox の URL はユーザー ID で指定しているので、ユーザー名を変えてもリンクは切れない。
 
 ## 手元で見る
 
