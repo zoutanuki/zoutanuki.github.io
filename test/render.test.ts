@@ -31,6 +31,18 @@ describe("renderPage", () => {
     expect(html).not.toContain("secret");
   });
 
+  it("hidden の SNS はページに出ない", () => {
+    const html = renderPage({
+      ...site,
+      socials: [
+        { service: "x", handle: "@shown", url: "https://x.com/shown" },
+        { service: "tiktok", handle: "@secret", url: "https://www.tiktok.com/@secret", hidden: true },
+      ],
+    });
+    expect(html).toContain("@shown");
+    expect(html).not.toContain("secret");
+  });
+
   it("作品が 0 件の種類はセクションとナビに出ない", () => {
     const html = renderPage(withWorks([work({ kind: "game" })]));
     expect(html).toContain('id="games"');

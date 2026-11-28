@@ -150,6 +150,7 @@ ${para(def.lead, "lead")}
 
 function renderFollow(site: Site): string {
   const cards = site.socials
+    .filter((s) => !s.hidden)
     .map((s) =>
       extLink(s.url, `follow-card sns-${s.service}`, `<span class="ic">${socialIcons[s.service]}</span><span><b>${socialNames[s.service]}</b><span class="handle">${esc(s.handle)}</span></span>`),
     )

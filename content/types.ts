@@ -25,7 +25,13 @@ export type Work = {
 };
 
 export type SocialService = "x" | "youtube" | "instagram" | "tiktok" | "note" | "roblox";
-export type Social = { service: SocialService; handle: string; url: string; note?: Text };
+export type Social = {
+  service: SocialService;
+  handle: string;
+  url: string;
+  /** true の間はページに出さない(アカウント名の変更待ちなど) */
+  hidden?: boolean;
+};
 
 export type Site = {
   /** OGP の絶対 URL を作るために使う。末尾は / */
