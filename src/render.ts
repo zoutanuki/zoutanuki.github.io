@@ -1,0 +1,168 @@
+import type { Link, Site, Text, Work, WorkKind } from "../content/types";
+import { linkIcons, socialIcons, socialNames } from "./icons";
+
+type SectionDef = { kind: WorkKind; id: string; heading: Text; lead: Text };
+
+export const sections: SectionDef[] = [
+  { kind: "game", id: "games", heading: { ja: "ゲーム", en: "Games" }, lead: { ja: "Roblox で公開しているゲームです。", en: "Games on Roblox." } },
+  {
+    kind: "item",
+    id: "items",
+    heading: { ja: "アバターアイテム", en: "Avatar Items" },
+    lead: { ja: "Roblox のアバターにつけられるアイテムです。", en: "Items for your Roblox avatar." },
+  },
+  { kind: "music", id: "music", heading: { ja: "音楽", en: "Music" }, lead: { ja: "つくった曲です。", en: "Songs I made." } },
+];
+
+const followSection = { id: "follow", heading: { ja: "発信", en: "Follow" } };
+
+export const esc = (s: string): string =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+
+export const absUrl = (site: Site, path: string): string => new URL(path, site.baseUrl).href;
+
+export const visibleWorks = (site: Site): Work[] => site.works.filter((w) => !w.hidden);
+
+const bi = (t: Text, cls = ""): string =>
+  `<p class="${cls}">${esc(t.ja)}</p><p class="${cls} en" lang="en">${esc(t.en)}</p>`;
+
+const extLink = (url: string, cls: string, inner: string): string =>
+  `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`;
+
+// X などのクローラーは相対パスの画像を取れないため、OGP は絶対 URL で出す
+function renderShareMeta(site: Site): string {
+  const og = esc(absUrl(site, "assets/og-image.jpg"));
+  return `<meta property="og:type" content="website"><meta property="og:url" content="${esc(site.baseUrl)}">
+<meta property="og:title" content="${esc(site.title)}"><meta property="og:description" content="${esc(site.description)}">
+<meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${og}">`;
+}
+
+function renderHead(site: Site): string {
+  return `<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(site.title)}</title>
+<meta name="description" content="${esc(site.description)}">
+<meta name="theme-color" content="#FFF6EC">
+<link rel="canonical" href="${esc(site.baseUrl)}">
+${renderShareMeta(site)}
+<link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>`;
+}
+
+function renderBar(site: Site, kinds: WorkKind[]): string {
+  const navItems = [...sections.filter((s) => kinds.includes(s.kind)), followSection]
+    .map((s) => `<a href="#${s.id}">${esc(s.heading.ja)}</a>`)
+    .join("");
+  return `<header class="bar"><div class="wrap bar-in">
+<a class="logo" href="#top"><img src="${esc(site.avatar.src)}" width="36" height="36" alt=""><span>${esc(site.name)}</span></a>
+<nav class="nav" aria-label="ページ内">${navItems}</nav>
+</div></header>`;
+}
+
+function renderHero(site: Site, works: Work[]): string {
+  const icons = works
+    .map((w) => `<li><a class="hero-icon block-${w.kind}" href="#${esc(w.id)}" title="${esc(w.title)}"><img src="${esc(w.icon)}" width="72" height="72" alt="${esc(w.title)}"></a></li>`)
+    .join("");
+  return `<section class="hero" aria-label="${esc(site.name)}">
+<div class="wrap hero-in">
+<img class="avatar" src="${esc(site.avatar.src)}" width="148" height="148" alt="${esc(site.avatar.alt)}">
+<h1>${esc(site.name)}</h1>
+${bi(site.tagline, "tagline")}
+<ul class="hero-icons" aria-label="作品">${icons}</ul>
+</div>
+</section>`;
+}
+
+function renderAbout(site: Site): string {
+  const body = site.about.map((t) => bi(t)).join("");
+  return `<section class="sec wrap" id="about">
+${heading({ ja: "プロフィール", en: "About" })}
+<div class="block block-about">${body}<p class="small">${esc(site.aboutNote)}</p></div>
+</section>`;
+}
+
+const heading = (t: Text): string => `<h2><span>${esc(t.ja)}</span><small lang="en">${esc(t.en)}</small></h2>`;
+
+const renderLink = (l: Link, primary: boolean): string =>
+  extLink(l.url, primary ? "btn" : "btn ghost", `${linkIcons[l.kind]}<span>${esc(l.label.ja)}</span>`);
+
+const renderLinks = (links: Link[]): string =>
+  links.length ? `<div class="actions">${links.map((l, i) => renderLink(l, i === 0)).join("")}</div>` : "";
+
+const renderBadges = (badges: Text[] = []): string =>
+  badges.length ? `<ul class="badges">${badges.map((b) => `<li>${esc(b.ja)}</li>`).join("")}</ul>` : "";
+
+function renderMedia(w: Work): string {
+  if (w.youtubeId) {
+    const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(w.youtubeId)}`;
+    return `<div class="media embed"><iframe src="${src}" title="${esc(w.title)}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+  }
+  if (!w.cover) return "";
+  const img = `<img src="${esc(w.cover.src)}" loading="lazy" alt="${esc(w.cover.alt)}">`;
+  const first = w.links[0];
+  return first ? extLink(first.url, "media cover", img) : `<div class="media cover">${img}</div>`;
+}
+
+function renderWork(w: Work): string {
+  return `<article class="card block-${w.kind}" id="${esc(w.id)}">
+${renderMedia(w)}
+<div class="card-body">
+<div class="card-head"><img class="icon" src="${esc(w.icon)}" width="56" height="56" alt="">
+<div><h3>${esc(w.title)}</h3>${bi(w.subtitle, "sub")}</div></div>
+${renderBadges(w.badges)}
+${bi(w.description, "desc")}
+${renderLinks(w.links)}
+</div>
+</article>`;
+}
+
+function renderSection(def: SectionDef, works: Work[]): string {
+  const items = works.filter((w) => w.kind === def.kind);
+  if (!items.length) return "";
+  return `<section class="sec wrap" id="${def.id}">
+${heading(def.heading)}
+${bi(def.lead, "lead")}
+<div class="grid${items.length === 1 ? " single" : ""}">${items.map(renderWork).join("")}</div>
+</section>`;
+}
+
+function renderFollow(site: Site): string {
+  const cards = site.socials
+    .map((s) =>
+      extLink(s.url, `follow-card sns-${s.service}`, `<span class="ic">${socialIcons[s.service]}</span><span><b>${socialNames[s.service]}</b><span class="handle">${esc(s.handle)}</span></span>`),
+    )
+    .join("");
+  return `<section class="sec wrap" id="${followSection.id}">
+${heading(followSection.heading)}
+${bi({ ja: "作ったものや制作の過程を発信しています。", en: "I share what I make, and how I make it." }, "lead")}
+<div class="follow">${cards}</div>
+</section>`;
+}
+
+export function renderPage(site: Site): string {
+  const works = visibleWorks(site);
+  const kinds = [...new Set(works.map((w) => w.kind))];
+  return `<!doctype html>
+<html lang="ja">
+${renderHead(site)}
+<body id="top">
+<a class="skip" href="#main">本文へスキップ</a>
+${renderBar(site, kinds)}
+${renderHero(site, works)}
+<main id="main">
+${renderAbout(site)}
+${sections.map((s) => renderSection(s, works)).join("\n")}
+${renderFollow(site)}
+</main>
+<footer><div class="wrap"><p>© ${site.since} ${esc(site.name)}</p></div></footer>
+</body>
+</html>
+`;
+}
