@@ -1,7 +1,12 @@
 export type Text = { ja: string; en: string };
 
 export type LinkKind = "roblox" | "youtube" | "catalog" | "other";
-export type Link = { label: Text; url: string; kind: LinkKind };
+export type Link = {
+  label: Text;
+  /** 言語ごとに別のページへ飛ばすときは Text で書く */
+  url: string | Text;
+  kind: LinkKind;
+};
 
 export type WorkKind = "game" | "item" | "music";
 
@@ -42,7 +47,6 @@ export type Site = {
   tagline: Text;
   avatar: { src: string; alt: string };
   about: Text[];
-  aboutNote: Text;
   works: Work[];
   socials: Social[];
   since: number;

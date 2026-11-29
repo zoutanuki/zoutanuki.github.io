@@ -35,8 +35,12 @@ export const tr = (t: Text): string => `<span data-l="ja">${esc(t.ja)}</span><sp
 
 const para = (t: Text, cls = ""): string => `<p class="${cls}">${tr(t)}</p>`;
 
-const extLink = (url: string, cls: string, inner: string): string =>
-  `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`;
+const extLink = (url: string, cls: string, inner: string, lang?: keyof Text): string =>
+  `<a class="${cls}" href="${esc(url)}"${lang ? ` data-l="${lang}"` : ""} target="_blank" rel="noopener">${inner}</a>`;
+
+/** 言語ごとの URL なら、両言語のリンクを出して表示する方を CSS で選ぶ */
+const extLinks = (url: string | Text, cls: string, inner: string): string =>
+  typeof url === "string" ? extLink(url, cls, inner) : extLink(url.ja, cls, inner, "ja") + extLink(url.en, cls, inner, "en");
 
 // X などのクローラーは相対パスの画像を取れないため、OGP は絶対 URL で出す
 function renderShareMeta(site: Site): string {
@@ -101,12 +105,12 @@ const heading = (t: Text): string => `<h2>${tr(t)}</h2>`;
 function renderAbout(site: Site): string {
   return `<section class="sec wrap" id="${about.id}">
 ${heading(about.heading)}
-<div class="block block-about">${site.about.map((t) => para(t)).join("")}${para(site.aboutNote, "small")}</div>
+<div class="block block-about">${site.about.map((t) => para(t)).join("")}</div>
 </section>`;
 }
 
 const renderLink = (l: Link, primary: boolean): string =>
-  extLink(l.url, primary ? "btn" : "btn ghost", `${linkIcons[l.kind]}<span>${tr(l.label)}</span>`);
+  extLinks(l.url, primary ? "btn" : "btn ghost", `${linkIcons[l.kind]}<span>${tr(l.label)}</span>`);
 
 const renderLinks = (links: Link[]): string =>
   links.length ? `<div class="actions">${links.map((l, i) => renderLink(l, i === 0)).join("")}</div>` : "";
@@ -122,7 +126,7 @@ function renderMedia(w: Work): string {
   if (!w.cover) return "";
   const img = `<img src="${esc(w.cover.src)}" loading="lazy" alt="${esc(w.cover.alt)}">`;
   const first = w.links[0];
-  return first ? extLink(first.url, "media cover", img) : `<div class="media cover">${img}</div>`;
+  return first ? extLinks(first.url, "media cover", img) : `<div class="media cover">${img}</div>`;
 }
 
 function renderWork(w: Work): string {

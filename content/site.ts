@@ -12,18 +12,14 @@ export const site: Site = {
   avatar: { src: "assets/avatar.jpg", alt: "zoutanuki のアイコン。葉っぱを乗せた青い子ぞう" },
   about: [
     {
-      ja: "40歳。日本のIT企業でソフトウェアエンジニアをしながら、2児のパパをやっています。いちばん上の子どもは5歳です。",
-      en: "I'm 40, a software engineer at an IT company in Japan, and a dad of two. My eldest is 5.",
+      ja: "40歳。日本のIT企業でソフトウェアエンジニアをしながら、2児のパパをやっています。上の子は5歳です。",
+      en: "I'm 40, a software engineer at an IT company in Japan, and a dad of two. My older child is 5.",
     },
     {
       ja: "本業のあとの時間で、ゲームと音楽をつくって公開しています。",
       en: "After work, I make games and music.",
     },
   ],
-  aboutNote: {
-    ja: "制作の過程では、ツールのひとつとして AI を使うこともあります。",
-    en: "I sometimes use AI as one of my tools while making things.",
-  },
   works: [
     {
       id: "orbit-salvage",
@@ -48,7 +44,7 @@ export const site: Site = {
         {
           kind: "youtube",
           label: { ja: "紹介ショート", en: "Short video" },
-          url: "https://www.youtube.com/shorts/OWA2gjBkVwY",
+          url: { ja: "https://www.youtube.com/shorts/_6shotzS0w4", en: "https://www.youtube.com/shorts/Wwc5zR1-q9M" },
         },
       ],
     },
@@ -58,8 +54,8 @@ export const site: Site = {
       title: "Sky Hop Tower",
       subtitle: { ja: "スカイホップ・タワー（1,000m 超跳躍アスレチック）", en: "A 1,000m sky-high hopping tower." },
       description: {
-        ja: "跳ねるほど強くなる、1,000mの天空アスレチック。星コインを集め、ジャンプ力を伸ばして頂上の黄金クラウンを目指します。",
-        en: "The higher you bounce, the stronger you get. Climb the 1,000m sky tower, collect star coins, and go for the golden crown at the top.",
+        ja: "跳ねるほど強くなる、1,000mの天空アスレチック。ジャンプ力を伸ばして、頂上を目指します。",
+        en: "The higher you bounce, the stronger you get. Build up your jump power and climb to the top.",
       },
       icon: "assets/skyhop-icon.jpg",
       cover: { src: "assets/skyhop-cover.jpg", alt: "Sky Hop Tower のアイコン。空に飛び上がるアバターと色とりどりの足場" },
@@ -68,6 +64,11 @@ export const site: Site = {
           kind: "roblox",
           label: { ja: "Roblox で遊ぶ", en: "Play on Roblox" },
           url: "https://www.roblox.com/games/111661104347741",
+        },
+        {
+          kind: "youtube",
+          label: { ja: "紹介ショート", en: "Short video" },
+          url: { ja: "https://www.youtube.com/shorts/euMnvWaY7Fc", en: "https://www.youtube.com/shorts/J4oYG9U2UmM" },
         },
       ],
     },

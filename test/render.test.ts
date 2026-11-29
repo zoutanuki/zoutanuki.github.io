@@ -58,6 +58,13 @@ describe("renderPage", () => {
     expect(html).toContain('data-set-lang="en"');
   });
 
+  it("言語ごとの URL を持つリンクは、言語ごとに別のリンクとして出力される", () => {
+    const url = { ja: "https://example.com/ja", en: "https://example.com/en" };
+    const html = renderPage(withWorks([work({ links: [{ kind: "youtube", label: { ja: "動画", en: "Video" }, url }] })]));
+    expect(html).toContain('href="https://example.com/ja" data-l="ja"');
+    expect(html).toContain('href="https://example.com/en" data-l="en"');
+  });
+
   it("OGP と Twitter カードの画像が絶対 URL になる", () => {
     const html = renderPage(site);
     expect(html).toContain(`property="og:image" content="${site.baseUrl}assets/og-image.jpg"`);
@@ -79,7 +86,8 @@ describe("site データ", () => {
   });
 
   it("リンクがすべて https になる", () => {
-    const urls = [...site.works.flatMap((w) => w.links.map((l) => l.url)), ...site.socials.map((s) => s.url)];
+    const linkUrls = site.works.flatMap((w) => w.links.flatMap((l) => (typeof l.url === "string" ? [l.url] : [l.url.ja, l.url.en])));
+    const urls = [...linkUrls, ...site.socials.map((s) => s.url)];
     for (const u of urls) expect(u.startsWith("https://"), u).toBe(true);
   });
 });
