@@ -38,6 +38,14 @@ zoutanuki のポートフォリオ。https://zoutanuki.github.io/
 
 `content/site.ts` の `socials` を書き換える。作品と同じく `hidden: true` で非表示にできる。TikTok はアカウント名の変更待ちで非表示にしてある。変えたら `handle` と `url` を直し、`hidden` を消す。Roblox の URL はユーザー ID で指定しているので、ユーザー名を変えてもリンクは切れない。
 
+## アクセス解析
+
+GoatCounter で計測している。管理画面は https://zoutanuki.goatcounter.com/
+
+- 計測先は `content/site.ts` の `goatcounter`。
+- 外部リンクのクリックもイベントとして数える。イベント名は、作品のリンクが `<リンクの kind>-<作品の id>`(例: `roblox-orbit-salvage`)、SNS が `sns-<service>`。カバー画像のクリックは先頭のリンクと同じ名前で数える。
+- localhost からのアクセスは GoatCounter 側で数えない。
+
 ## 手元で見る
 
 ```sh

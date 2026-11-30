@@ -35,12 +35,15 @@ export const tr = (t: Text): string => `<span data-l="ja">${esc(t.ja)}</span><sp
 
 const para = (t: Text, cls = ""): string => `<p class="${cls}">${tr(t)}</p>`;
 
-const extLink = (url: string, cls: string, inner: string, lang?: keyof Text): string =>
-  `<a class="${cls}" href="${esc(url)}"${lang ? ` data-l="${lang}"` : ""} target="_blank" rel="noopener">${inner}</a>`;
+/** click は GoatCounter の管理画面にクリック数として並ぶイベント名 */
+const extLink = (url: string, cls: string, inner: string, click: string, lang?: keyof Text): string =>
+  `<a class="${cls}" href="${esc(url)}"${lang ? ` data-l="${lang}"` : ""} data-goatcounter-click="${esc(click)}" target="_blank" rel="noopener">${inner}</a>`;
 
 /** 言語ごとの URL なら、両言語のリンクを出して表示する方を CSS で選ぶ */
-const extLinks = (url: string | Text, cls: string, inner: string): string =>
-  typeof url === "string" ? extLink(url, cls, inner) : extLink(url.ja, cls, inner, "ja") + extLink(url.en, cls, inner, "en");
+const extLinks = (url: string | Text, cls: string, inner: string, click: string): string =>
+  typeof url === "string"
+    ? extLink(url, cls, inner, click)
+    : extLink(url.ja, cls, inner, click, "ja") + extLink(url.en, cls, inner, click, "en");
 
 // X などのクローラーは相対パスの画像を取れないため、OGP は絶対 URL で出す
 function renderShareMeta(site: Site): string {
@@ -67,6 +70,7 @@ ${renderShareMeta(site)}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script src="lang.js"></script>
+<script data-goatcounter="${esc(site.goatcounter)}" async src="https://gc.zgo.at/count.js"></script>
 </head>`;
 }
 
@@ -109,11 +113,13 @@ ${heading(about.heading)}
 </section>`;
 }
 
-const renderLink = (l: Link, primary: boolean): string =>
-  extLinks(l.url, primary ? "btn" : "btn ghost", `${linkIcons[l.kind]}<span>${tr(l.label)}</span>`);
+const clickName = (w: Work, l: Link): string => `${l.kind}-${w.id}`;
 
-const renderLinks = (links: Link[]): string =>
-  links.length ? `<div class="actions">${links.map((l, i) => renderLink(l, i === 0)).join("")}</div>` : "";
+const renderLink = (w: Work, l: Link, primary: boolean): string =>
+  extLinks(l.url, primary ? "btn" : "btn ghost", `${linkIcons[l.kind]}<span>${tr(l.label)}</span>`, clickName(w, l));
+
+const renderLinks = (w: Work): string =>
+  w.links.length ? `<div class="actions">${w.links.map((l, i) => renderLink(w, l, i === 0)).join("")}</div>` : "";
 
 const renderBadges = (badges: Text[] = []): string =>
   badges.length ? `<ul class="badges">${badges.map((b) => `<li>${tr(b)}</li>`).join("")}</ul>` : "";
@@ -126,7 +132,8 @@ function renderMedia(w: Work): string {
   if (!w.cover) return "";
   const img = `<img src="${esc(w.cover.src)}" loading="lazy" alt="${esc(w.cover.alt)}">`;
   const first = w.links[0];
-  return first ? extLinks(first.url, "media cover", img) : `<div class="media cover">${img}</div>`;
+  // カバー画像は先頭のボタンと同じ行き先なので、同じイベント名で数える
+  return first ? extLinks(first.url, "media cover", img, clickName(w, first)) : `<div class="media cover">${img}</div>`;
 }
 
 function renderWork(w: Work): string {
@@ -137,7 +144,7 @@ ${renderMedia(w)}
 <div><h3>${tr(titleText(w))}</h3>${para(w.subtitle, "sub")}</div></div>
 ${renderBadges(w.badges)}
 ${para(w.description, "desc")}
-${renderLinks(w.links)}
+${renderLinks(w)}
 </div>
 </article>`;
 }
@@ -156,7 +163,12 @@ function renderFollow(site: Site): string {
   const cards = site.socials
     .filter((s) => !s.hidden)
     .map((s) =>
-      extLink(s.url, `follow-card sns-${s.service}`, `<span class="ic">${socialIcons[s.service]}</span><span><b>${socialNames[s.service]}</b><span class="handle">${esc(s.handle)}</span></span>`),
+      extLink(
+        s.url,
+        `follow-card sns-${s.service}`,
+        `<span class="ic">${socialIcons[s.service]}</span><span><b>${socialNames[s.service]}</b><span class="handle">${esc(s.handle)}</span></span>`,
+        `sns-${s.service}`,
+      ),
     )
     .join("");
   return `<section class="sec wrap" id="${follow.id}">

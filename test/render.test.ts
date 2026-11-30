@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { site } from "../content/site";
-import type { Site, Work } from "../content/types";
+import type { Link, Site, Work } from "../content/types";
 import { esc, renderPage, visibleWorks } from "../src/render";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -63,6 +63,26 @@ describe("renderPage", () => {
     const html = renderPage(withWorks([work({ links: [{ kind: "youtube", label: { ja: "動画", en: "Video" }, url }] })]));
     expect(html).toContain('href="https://example.com/ja" data-l="ja"');
     expect(html).toContain('href="https://example.com/en" data-l="en"');
+  });
+
+  it("GoatCounter の計測スクリプトが計測先つきで読み込まれる", () => {
+    const html = renderPage(site);
+    expect(html).toContain(`<script data-goatcounter="${site.goatcounter}" async src="https://gc.zgo.at/count.js"></script>`);
+  });
+
+  it("作品のリンクとカバー画像に、リンクの種類と作品 id のイベント名が付く", () => {
+    const links: Link[] = [
+      { kind: "roblox", label: { ja: "遊ぶ", en: "Play" }, url: "https://example.com/play" },
+      { kind: "youtube", label: { ja: "動画", en: "Video" }, url: { ja: "https://example.com/ja", en: "https://example.com/en" } },
+    ];
+    const html = renderPage(withWorks([work({ id: "my-game", cover: { src: "assets/avatar.jpg", alt: "" }, links })]));
+    expect(html.match(/data-goatcounter-click="roblox-my-game"/g)).toHaveLength(2);
+    expect(html.match(/data-goatcounter-click="youtube-my-game"/g)).toHaveLength(2);
+  });
+
+  it("SNS のリンクに、サービス名のイベント名が付く", () => {
+    const html = renderPage({ ...site, socials: [{ service: "x", handle: "@a", url: "https://x.com/a" }] });
+    expect(html).toContain('data-goatcounter-click="sns-x"');
   });
 
   it("OGP と Twitter カードの画像が絶対 URL になる", () => {

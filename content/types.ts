@@ -42,6 +42,8 @@ export type Site = {
   /** OGP の絶対 URL を作るために使う。末尾は / */
   baseUrl: string;
   name: string;
+  /** GoatCounter の計測先。https://<code>.goatcounter.com/count */
+  goatcounter: string;
   title: string;
   description: string;
   tagline: Text;

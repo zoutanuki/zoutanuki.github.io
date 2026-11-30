@@ -5,6 +5,7 @@ const robloxProfile = "https://www.roblox.com/users/12029828789/profile";
 export const site: Site = {
   baseUrl: "https://zoutanuki.github.io/",
   name: "zoutanuki",
+  goatcounter: "https://zoutanuki.goatcounter.com/count",
   title: "zoutanuki｜パパがつくる ゲームと音楽",
   description:
     "zoutanuki(ズータヌキ)のポートフォリオ。日本のソフトウェアエンジニア／2児のパパが、本業のあとに作っている Roblox のゲームと音楽。",
