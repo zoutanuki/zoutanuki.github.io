@@ -89,7 +89,7 @@ export const site: Site = {
       id: "elephant-pet",
       kind: "item",
       title: { ja: "ゆるふわ子象の肩乗りペット", en: "Fluffy Baby Elephant Shoulder Pet" },
-      subtitle: { ja: "アバターアイテム「elephant」", en: "A fluffy baby elephant shoulder pet." },
+      subtitle: { ja: "アバターアイテム「zoutanuki」", en: "Avatar item \"zoutanuki\"." },
       description: {
         ja: "アバターの右肩にちょこんと座る、パステルカラーの子ぞうアクセサリーです。",
         en: "A pastel baby elephant that sits on your avatar's right shoulder.",
