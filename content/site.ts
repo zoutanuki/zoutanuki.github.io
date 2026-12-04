@@ -128,7 +128,8 @@ export const site: Site = {
   socials: [
     { service: "x", handle: "@zoutanuki", url: "https://x.com/zoutanuki" },
     { service: "youtube", handle: "@zoutanuki", url: "https://www.youtube.com/@zoutanuki" },
-    { service: "instagram", handle: "@zoutanuki_jp", url: "https://www.instagram.com/zoutanuki_jp/" },
+    // アカウントが BAN されたため非表示。復旧したら hidden を消す
+    { service: "instagram", handle: "@zoutanuki_jp", url: "https://www.instagram.com/zoutanuki_jp/", hidden: true },
     // アカウント名を zoutanuki に変えたら handle と url を直し、hidden を消す
     { service: "tiktok", handle: "@shihandai_ed", url: "https://www.tiktok.com/@shihandai_ed", hidden: true },
     { service: "note", handle: "zoutanuki", url: "https://note.com/zoutanuki" },
