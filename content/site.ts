@@ -134,6 +134,7 @@ export const site: Site = {
     { service: "tiktok", handle: "@shihandai_ed", url: "https://www.tiktok.com/@shihandai_ed", hidden: true },
     { service: "note", handle: "zoutanuki", url: "https://note.com/zoutanuki" },
     { service: "roblox", handle: "@zoutanuki", url: robloxProfile },
+    { service: "github", handle: "zoutanuki", url: "https://github.com/zoutanuki" },
   ],
   since: 2026,
 };

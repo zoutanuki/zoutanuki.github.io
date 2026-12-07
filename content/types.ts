@@ -29,7 +29,7 @@ export type Work = {
   hidden?: boolean;
 };
 
-export type SocialService = "x" | "youtube" | "instagram" | "tiktok" | "note" | "roblox";
+export type SocialService = "x" | "youtube" | "instagram" | "tiktok" | "note" | "roblox" | "github";
 export type Social = {
   service: SocialService;
   handle: string;
