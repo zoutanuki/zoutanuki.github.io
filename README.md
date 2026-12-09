@@ -36,7 +36,7 @@ zoutanuki のポートフォリオ。https://zoutanuki.github.io/
 
 ## SNS を変える
 
-`content/site.ts` の `socials` を書き換える。作品と同じく `hidden: true` で非表示にできる。TikTok はアカウント名の変更待ちで非表示にしてある。変えたら `handle` と `url` を直し、`hidden` を消す。Roblox の URL はユーザー ID で指定しているので、ユーザー名を変えてもリンクは切れない。
+`content/site.ts` の `socials` を書き換える。作品と同じく `hidden: true` で非表示にできる。Roblox の URL はユーザー ID で指定しているので、ユーザー名を変えてもリンクは切れない。
 
 ## アクセス解析
 
