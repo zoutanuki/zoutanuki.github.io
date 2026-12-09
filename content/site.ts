@@ -124,6 +124,44 @@ export const site: Site = {
         },
       ],
     },
+    {
+      id: "moten-dance",
+      kind: "music",
+      title: "盲点ダンス",
+      subtitle: { ja: "日本語詞のオリジナル曲（リリックビデオ）", en: "An original song with Japanese lyrics (lyric video)." },
+      description: {
+        ja: "ネオンの雨の街で、誰かが決めた「正しさ」を脱ぎ捨て、不格好なままビートを踏み鳴らす曲です。",
+        en: "In a rainy, neon-lit city, throw off someone else's idea of \"right\" and stomp to the beat, however awkward you look.",
+      },
+      icon: "assets/moten-dance-thumb.jpg",
+      youtubeId: "3XcsH8NrGsI",
+      links: [
+        {
+          kind: "youtube",
+          label: { ja: "YouTube で見る", en: "Watch on YouTube" },
+          url: "https://www.youtube.com/watch?v=3XcsH8NrGsI",
+        },
+      ],
+    },
+    {
+      id: "world-in-full-color",
+      kind: "music",
+      title: "World in Full Color",
+      subtitle: { ja: "英語詞のオリジナル曲（ロック）", en: "An original rock song with English lyrics." },
+      description: {
+        ja: "夜が明けて、世界が色を取り戻していく。迷いも痛みも音に溶かして、新しい季節へ向かう曲です。",
+        en: "As night breaks, the world gets its color back. Doubt and pain melt into the sound on the way to a new season.",
+      },
+      icon: "assets/world-in-full-color-thumb.jpg",
+      youtubeId: "whIYvqJTgRA",
+      links: [
+        {
+          kind: "youtube",
+          label: { ja: "YouTube で見る", en: "Watch on YouTube" },
+          url: "https://www.youtube.com/watch?v=whIYvqJTgRA",
+        },
+      ],
+    },
   ],
   socials: [
     { service: "x", handle: "@zoutanuki", url: "https://x.com/zoutanuki" },
