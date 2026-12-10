@@ -85,6 +85,17 @@ describe("renderPage", () => {
     expect(html).toContain('data-goatcounter-click="sns-x"');
   });
 
+  it("Instagram と Threads のリンクがフォロー欄に出力される", () => {
+    const html = renderPage(site);
+    expect(html).toContain('href="https://www.instagram.com/zoutanuki__jp/"');
+    expect(html).toContain("@zoutanuki__jp");
+    expect(html).toContain('data-goatcounter-click="sns-instagram"');
+    expect(html).toContain('href="https://www.threads.com/@zoutanuki_jp"');
+    expect(html).toContain("@zoutanuki_jp");
+    expect(html).toContain('data-goatcounter-click="sns-threads"');
+    expect(html).toContain("<b>Threads</b>");
+  });
+
   it("OGP と Twitter カードの画像が絶対 URL になる", () => {
     const html = renderPage(site);
     expect(html).toContain(`property="og:image" content="${site.baseUrl}assets/og-image.jpg"`);

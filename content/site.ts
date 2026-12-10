@@ -166,8 +166,8 @@ export const site: Site = {
   socials: [
     { service: "x", handle: "@zoutanuki", url: "https://x.com/zoutanuki" },
     { service: "youtube", handle: "@zoutanuki", url: "https://www.youtube.com/@zoutanuki" },
-    // アカウントが BAN されたため非表示。復旧したら hidden を消す
-    { service: "instagram", handle: "@zoutanuki_jp", url: "https://www.instagram.com/zoutanuki_jp/", hidden: true },
+    { service: "instagram", handle: "@zoutanuki__jp", url: "https://www.instagram.com/zoutanuki__jp/" },
+    { service: "threads", handle: "@zoutanuki_jp", url: "https://www.threads.com/@zoutanuki_jp" },
     { service: "tiktok", handle: "@zoutanuki", url: "https://www.tiktok.com/@zoutanuki" },
     { service: "note", handle: "zoutanuki", url: "https://note.com/zoutanuki" },
     { service: "roblox", handle: "@zoutanuki", url: robloxProfile },
