@@ -90,6 +90,22 @@ describe("renderPage", () => {
     expect(html).toContain(`property="og:image" content="${site.baseUrl}assets/og-image.jpg"`);
     expect(html).toContain(`name="twitter:image" content="${site.baseUrl}assets/og-image.jpg"`);
   });
+
+  it("ネオンサイバーHUD のテーマカラーとヒーロー・クイックナビが出力される", () => {
+    const html = renderPage(site);
+    expect(html).toContain('<meta name="theme-color" content="#0a1019">');
+    expect(html).toContain('class="hud-cta" href="#works"');
+    expect(html).toContain('class="hud-nav"');
+    expect(html).toContain('href="#about"');
+    expect(html).toContain('href="#works"');
+    expect(html).toContain('href="#follow"');
+    expect(html).toContain('id="works"');
+  });
+
+  it("表示する作品が 0 件のときは works ラッパーを出さない", () => {
+    const html = renderPage(withWorks([]));
+    expect(html).not.toContain('id="works"');
+  });
 });
 
 describe("site データ", () => {

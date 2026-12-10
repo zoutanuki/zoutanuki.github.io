@@ -34,6 +34,19 @@ export const linkIcons: Record<LinkKind, string> = {
   other: svg(`<path fill="none" stroke="currentColor" stroke-width="2.2" d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>`),
 };
 
+export const hudIcons = {
+  about: svg(
+    `<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="9.5" r="2.6"/><path d="M7.8 17.2a4.4 4.4 0 0 1 8.4 0"/></g>`,
+  ),
+  works: svg(
+    `<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3M8 17h2M14 13h4v4h-4z"/><circle cx="6.2" cy="6.5" r=".7" fill="currentColor" stroke="none"/><circle cx="9" cy="6.5" r=".7" fill="currentColor" stroke="none"/></g>`,
+  ),
+  links: svg(
+    `<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><circle cx="5.5" cy="6.5" r="2"/><circle cx="18.5" cy="6.5" r="2"/><circle cx="6.5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M10.2 10.4 7.1 7.8M13.8 10.4l3.1-2.6M10.3 13.7l-2.5 2.7M13.7 13.7l2.9 2.8"/></g>`,
+  ),
+  chevron: svg(`<path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/>`),
+};
+
 export const socialNames: Record<SocialService, string> = {
   x: "X",
   youtube: "YouTube",
