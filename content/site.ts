@@ -162,6 +162,30 @@ export const site: Site = {
         },
       ],
     },
+    {
+      id: "clock-noise",
+      kind: "music",
+      title: "クロック・ノイズ",
+      subtitle: { ja: "日本語詞のオリジナル曲（アニメMV）", en: "An original song with Japanese lyrics (anime MV)." },
+      description: {
+        ja: "午前三時、雨の街。ヘッドホンでノイズを閉ざしていた彼が、地下のビートに導かれ、やがて自分の手で扉を開けるまでの曲です。",
+        en: "3 a.m. in a rainy city. Shutting out the noise with headphones, he is drawn to an underground beat until he opens the door with his own hands.",
+      },
+      icon: "assets/clock-noise-thumb.jpg",
+      youtubeId: "nEq-Wz5OzRM",
+      links: [
+        {
+          kind: "youtube",
+          label: { ja: "YouTube で見る", en: "Watch on YouTube" },
+          url: "https://www.youtube.com/watch?v=nEq-Wz5OzRM",
+        },
+        {
+          kind: "youtube",
+          label: { ja: "ショート版", en: "Short version" },
+          url: "https://www.youtube.com/shorts/xTw1JTWikPs",
+        },
+      ],
+    },
   ],
   socials: [
     { service: "x", handle: "@zoutanuki", url: "https://x.com/zoutanuki" },
