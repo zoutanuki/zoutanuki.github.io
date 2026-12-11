@@ -96,6 +96,15 @@ describe("renderPage", () => {
     expect(html).toContain("<b>Threads</b>");
   });
 
+  it("新曲「クロック・ノイズ」が音楽セクションに出力される", () => {
+    const html = renderPage(site);
+    expect(html).toContain('id="clock-noise"');
+    expect(html).toContain("クロック・ノイズ");
+    expect(html).toContain("https://www.youtube-nocookie.com/embed/nEq-Wz5OzRM");
+    expect(html).toContain('href="https://www.youtube.com/watch?v=nEq-Wz5OzRM"');
+    expect(html).toContain('href="https://www.youtube.com/shorts/xTw1JTWikPs"');
+  });
+
   it("OGP と Twitter カードの画像が絶対 URL になる", () => {
     const html = renderPage(site);
     expect(html).toContain(`property="og:image" content="${site.baseUrl}assets/og-image.jpg"`);
