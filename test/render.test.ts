@@ -96,6 +96,15 @@ describe("renderPage", () => {
     expect(html).toContain("<b>Threads</b>");
   });
 
+  it("Spotify のリンクがフォロー欄に出力される", () => {
+    const html = renderPage(site);
+    expect(html).toContain('href="https://open.spotify.com/artist/0fqWpEGOZwg1GtEzg2kaND"');
+    expect(html).toContain('class="hud-frame follow-card sns-spotify"');
+    expect(html).toContain('data-goatcounter-click="sns-spotify"');
+    expect(html).toContain("<b>Spotify</b>");
+    expect(html).toContain('<span class="handle">zoutanuki</span>');
+  });
+
   it("新曲「クロック・ノイズ」が音楽セクションに出力される", () => {
     const html = renderPage(site);
     expect(html).toContain('id="clock-noise"');

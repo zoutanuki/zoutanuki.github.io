@@ -190,6 +190,7 @@ export const site: Site = {
   socials: [
     { service: "x", handle: "@zoutanuki", url: "https://x.com/zoutanuki" },
     { service: "youtube", handle: "@zoutanuki", url: "https://www.youtube.com/@zoutanuki" },
+    { service: "spotify", handle: "zoutanuki", url: "https://open.spotify.com/artist/0fqWpEGOZwg1GtEzg2kaND" },
     { service: "instagram", handle: "@zoutanuki__jp", url: "https://www.instagram.com/zoutanuki__jp/" },
     { service: "threads", handle: "@zoutanuki_jp", url: "https://www.threads.com/@zoutanuki_jp" },
     { service: "tiktok", handle: "@zoutanuki", url: "https://www.tiktok.com/@zoutanuki" },
