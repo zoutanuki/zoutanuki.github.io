@@ -145,7 +145,9 @@ describe("site データ", () => {
   });
 
   it("表示する作品とサイトが参照する画像がすべて assets にある", async () => {
-    const paths = visibleWorks(site).flatMap((w) => [w.icon, w.cover?.src].filter((p) => p !== undefined));
+    const paths = visibleWorks(site).flatMap((w) =>
+      [w.icon, w.cover?.src].filter((p) => p !== undefined && !p.startsWith("https://")),
+    );
     paths.push(site.avatar.src, "assets/og-image.jpg", "assets/hero-bg.jpg");
     for (const p of paths) expect(await Bun.file(root + p).exists(), p).toBe(true);
   });

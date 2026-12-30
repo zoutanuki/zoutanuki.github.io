@@ -186,6 +186,30 @@ export const site: Site = {
         },
       ],
     },
+    {
+      id: "ippaku-okure",
+      kind: "music",
+      title: "一拍遅れ",
+      subtitle: { ja: "日本語詞のオリジナル曲（アニメMV）", en: "An original song with Japanese lyrics (anime MV)." },
+      description: {
+        ja: "午前零時の交差点で、みんなが青信号を渡っていく中、僕だけがまだ赤信号を見ている。世界から一拍ずれたまま、それでも心臓は鳴っている曲です。",
+        en: "At a midnight crossing, everyone else crosses on green while I am still watching the red light. A song about being one beat behind the world, with my heart still beating.",
+      },
+      icon: "https://i.ytimg.com/vi/GjYd6hqw9uw/hqdefault.jpg",
+      youtubeId: "GjYd6hqw9uw",
+      links: [
+        {
+          kind: "youtube",
+          label: { ja: "YouTube で見る", en: "Watch on YouTube" },
+          url: "https://www.youtube.com/watch?v=GjYd6hqw9uw",
+        },
+        {
+          kind: "youtube",
+          label: { ja: "ショート版", en: "Short version" },
+          url: "https://www.youtube.com/shorts/3fcHnEQXnic",
+        },
+      ],
+    },
   ],
   socials: [
     { service: "x", handle: "@zoutanuki", url: "https://x.com/zoutanuki" },
